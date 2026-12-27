@@ -1,4 +1,5 @@
-// Firebase Config
+
+                <div class="product-price">${p.price} د.ج/ Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyC3Y1n6gd-XtJdv-7UKOesb9-Lgc2lII0c",
   authDomain: "otour-elfakhama-cf76d.firebaseapp.com",
@@ -105,7 +106,7 @@ function renderProducts() {
                 <h3>${p.name}</h3>
                 ${descriptionText ? `<p class="product-desc" style="margin: 6px 0; color: #cbd5e1; font-size: 0.88rem; line-height: 1.4;">${descriptionText}</p>` : ''}
                 
-                <div class="product-price">${p.price} د.ج</div>
+                <div class="product-price">${p.price}$</div>
                 
                 ${stockHTML}
 
@@ -216,7 +217,7 @@ function updateCartUI() {
         el.innerHTML = `
             <div class="cart-item-details">
                 <div style="font-weight:bold; color:#fff;">${item.name}</div>
-                <div class="gold-text">${item.price} د.ج × ${item.qty}</div>
+                <div class="gold-text">${item.price} $× ${item.qty}</div>
             </div>
             <div style="display:flex; align-items:center; gap:5px;">
                 <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
@@ -230,7 +231,7 @@ function updateCartUI() {
 
     const totalEl = document.getElementById('cart-total');
     const countEl = document.getElementById('cart-count');
-    if (totalEl) totalEl.innerText = total + ' د.ج';
+    if (totalEl) totalEl.innerText = total + '$';
     if (countEl) countEl.innerText = count;
 }
 
@@ -278,11 +279,11 @@ async function submitOrder(e) {
     cart.forEach(i => {
         const itemTotal = i.price * i.qty;
         total += itemTotal;
-        text += `- ${i.name} (${i.qty}) -> ${itemTotal} د.ج\n`;
+        text += `- ${i.name} (${i.qty}) -> ${itemTotal} $\n`;
         orderDetails.push({ name: i.name, qty: i.qty, price: i.price });
     });
 
-    text += `\n💰 الإجمالي: ${total} د.ج`;
+    text += `\n💰 الإجمالي: ${total} $`;
 
     try {
         await db.ref("orders").push({
