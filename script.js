@@ -1,5 +1,4 @@
-
-                <div class="product-price">${p.price} $/ Firebase Config
+// Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyC3Y1n6gd-XtJdv-7UKOesb9-Lgc2lII0c",
   authDomain: "otour-elfakhama-cf76d.firebaseapp.com",
